@@ -163,6 +163,13 @@ nav a.on{color:var(--ink)}nav a.on svg{color:var(--ink)}
 .sbody{flex:1;overflow-y:auto;padding:20px 16px 12px;display:flex}
 .fc{flex:1;display:flex;flex-direction:column;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.04);transition:transform .25s,opacity .25s}
 .fc.out-l{transform:translateX(-40px);opacity:0}.fc.out-r{transform:translateX(40px);opacity:0}
+.fc{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fc.drag{transition:none}
+.fc img{-webkit-user-drag:none;pointer-events:none}
+.stag{position:absolute;top:18px;z-index:2;padding:6px 12px;border-radius:10px;font-size:15px;font-weight:800;border:2px solid;opacity:0;pointer-events:none;background:var(--card)}
+.stag.k{right:16px;color:var(--sub);transform:rotate(8deg);opacity:var(--k,0)}
+.stag.l{left:16px;color:#22b14c;transform:rotate(-8deg);opacity:var(--l,0)}
+.shint{text-align:center;font-size:12px;color:var(--sub);margin:-4px 0 2px}
 .pic{position:relative;aspect-ratio:1/.92;background:linear-gradient(170deg,var(--bg2),var(--card));display:grid;place-items:center;color:var(--track);flex:none}
 .pic img{width:100%;height:100%;object-fit:contain;background:#fff;padding:8px}
 .pic>svg{width:34%;height:auto}
@@ -289,6 +296,7 @@ nav a.on{color:var(--ink)}nav a.on svg{color:var(--ink)}
     <button data-todo aria-label="더보기"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
   </div>
   <div class="sbody"><article class="fc" id="fc"></article></div>
+  <p class="shint">← 알고 있어요 · 카드를 밀어서 넘기기 · 학습할게요 →</p>
   <div class="sact"><button class="k" id="sKnow">알고 있어요</button><button class="l" id="sLearn">학습할게요</button></div>
 </section>
 
@@ -485,8 +493,8 @@ function startStudy(l) {
 function drawCard() {
   const c = cur();
   $('sKnown').textContent = ses.known; $('sPick').textContent = ses.pick;
-  $('fc').className = 'fc';
-  $('fc').innerHTML = `<div class="pic">${pic(c, 1)}<button class="bm${saved.has(c.term) ? ' on' : ''}" id="bm" aria-label="보관함에 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
+  $('fc').className = 'fc'; $('fc').style.transform = ''; $('fc').style.removeProperty('--k'); $('fc').style.removeProperty('--l');
+  $('fc').innerHTML = `<div class="stag l">학습할게요</div><div class="stag k">알고 있어요</div><div class="pic">${pic(c, 1)}<button class="bm${saved.has(c.term) ? ' on' : ''}" id="bm" aria-label="보관함에 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
     <div class="fbody">
       <div class="trow"><div><h2 class="term">${esc(c.term)}</h2><div class="pron">${esc(c.pron)}</div></div><button class="snd" data-say="${esc(c.term)}" aria-label="용어 듣기">${wave}</button></div>
       <div class="mean"><small>${esc(c.pos)}</small>${esc(c.mean)}</div>
@@ -507,6 +515,38 @@ function next(dir) {
   }, 200);
 }
 $('sKnow').addEventListener('click', () => { if (!ses) return; ses.known++; next('out-l'); });
+
+/* 스와이프: 왼쪽 = 알고 있어요, 오른쪽 = 학습할게요 */
+{
+  const fc = $('fc'); let sx = 0, sy = 0, dx = 0, axis = null, on = false;
+  const reset = () => { fc.classList.remove('drag'); fc.style.transform = ''; fc.style.setProperty('--k', 0); fc.style.setProperty('--l', 0); };
+  fc.addEventListener('pointerdown', e => {
+    if (!ses || e.button > 0 || e.target.closest('button')) return;
+    on = true; axis = null; dx = 0; sx = e.clientX; sy = e.clientY;
+  });
+  fc.addEventListener('pointermove', e => {
+    if (!on) return;
+    const mx = e.clientX - sx, my = e.clientY - sy;
+    if (!axis && Math.hypot(mx, my) > 8) { axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y'; if (axis === 'x') { fc.classList.add('drag'); try { fc.setPointerCapture(e.pointerId); } catch (_) {} } }
+    if (axis !== 'x') return;
+    dx = mx;
+    fc.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+    fc.style.setProperty('--l', Math.max(0, Math.min(1, dx / 100)));
+    fc.style.setProperty('--k', Math.max(0, Math.min(1, -dx / 100)));
+  });
+  const end = () => {
+    if (!on) return; on = false;
+    if (axis !== 'x') return;
+    if (Math.abs(dx) < 90) { reset(); return; }
+    const right = dx > 0;
+    fc.classList.remove('drag');
+    fc.style.transform = `translateX(${(right ? 1 : -1) * innerWidth}px) rotate(${right ? 20 : -20}deg)`;
+    if (navigator.vibrate) try { navigator.vibrate(10); } catch (_) {}
+    setTimeout(() => (right ? $('sLearn') : $('sKnow')).click(), 160);
+  };
+  fc.addEventListener('pointerup', end);
+  fc.addEventListener('pointercancel', () => { if (on && axis === 'x') { on = false; reset(); } else on = false; });
+}
 $('sLearn').addEventListener('click', () => {
   if (!ses) return; ses.pick++;
   const c = cur(); learned.add(c.term); keep();
