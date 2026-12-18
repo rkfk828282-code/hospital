@@ -7,6 +7,7 @@
 | 파일 | 내용 |
 |---|---|
 | `public/index.html` | 화면·디자인·동작 전체 |
+| `public/muscles.js` | 근육 계통 카드 (기시·정지·신경), 그림은 `public/img/m/*.svg` |
 | `public/cards.js` | 학습 카드 데이터 (한 줄 = 카드 한 장) |
 | `public/img/` | 카드 그림 |
 | `public/_headers` | 캐시 설정 |
