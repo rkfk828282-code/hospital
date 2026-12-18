@@ -47,7 +47,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .strip .lead{flex:0 0 36%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 6px;border-right:1px solid var(--line);background:linear-gradient(var(--bg2),var(--card))}
 .strip .lead b{font-size:14px;color:var(--sub)}.strip .lead small{font-size:11px;color:var(--sub)}
 .strip .lead svg{width:44px;height:44px;margin-bottom:auto;margin-top:12px;color:var(--track)}
-.strip span{flex:1;border-right:1px solid var(--line)}
+.strip span{flex:1;border-right:1px solid var(--line);background:#fff center/cover}
+.strip .lead img{flex:1;min-height:0;width:100%;object-fit:contain;margin-bottom:4px}
+.strip .lead b{color:var(--ink);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .strip span:last-child{border:0}
 .lc h3{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;font-size:20px;font-weight:800}
 .lc h3 button{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
@@ -80,6 +82,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .stack3 i{position:absolute;width:62px;height:96px;border-radius:10px;background:linear-gradient(160deg,var(--bg2),var(--track));border:2px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .stack3 i:nth-child(1){left:0;top:16px;transform:rotate(-12deg)}
 .stack3 i:nth-child(3){right:0;top:4px;transform:rotate(12deg)}
+.stack3 i b{background:var(--card);width:100%;text-align:center;font-size:11px;padding:4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
 .stack3 i:nth-child(2){left:34px;top:-2px;width:66px;height:108px;z-index:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-style:normal;font-size:12px;font-weight:700;color:var(--sub);background:linear-gradient(180deg,var(--track) 0 72%,var(--card) 72%)}
 .pk .row{display:flex;align-items:center;gap:16px;padding:6px 24px 22px}
 .pk .row .bar{flex:1;height:14px}
@@ -161,7 +164,7 @@ nav a.on{color:var(--ink)}nav a.on svg{color:var(--ink)}
 .fc{flex:1;display:flex;flex-direction:column;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.04);transition:transform .25s,opacity .25s}
 .fc.out-l{transform:translateX(-40px);opacity:0}.fc.out-r{transform:translateX(40px);opacity:0}
 .pic{position:relative;aspect-ratio:1/.92;background:linear-gradient(170deg,var(--bg2),var(--card));display:grid;place-items:center;color:var(--track);flex:none}
-.pic img{width:100%;height:100%;object-fit:cover}
+.pic img{width:100%;height:100%;object-fit:contain;background:#fff;padding:8px}
 .pic>svg{width:34%;height:auto}
 .pic .ph{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:13px;color:var(--sub)}
 .pic .bm{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.08);color:var(--ink)}
@@ -170,8 +173,8 @@ nav a.on{color:var(--ink)}nav a.on svg{color:var(--ink)}
 .trow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .term{font-size:clamp(32px,9vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0}
 .pron{color:var(--sub);font-size:15px;margin-top:4px}
-.mean{display:flex;align-items:center;gap:8px;font-size:20px;margin:6px 0 18px}
-.mean small{background:var(--bg2);color:var(--sub);font-size:14px;font-weight:700;padding:2px 7px;border-radius:6px}
+.mean{display:flex;align-items:flex-start;gap:8px;font-size:18px;line-height:1.45;margin:8px 0 18px}
+.mean small{flex:none;white-space:nowrap;margin-top:2px;background:var(--bg2);color:var(--sub);font-size:14px;font-weight:700;padding:2px 7px;border-radius:6px}
 .snd{width:48px;height:48px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;flex:none}
 .snd svg{width:24px;height:24px}
 .ex{border-top:1px solid var(--line);padding-top:16px}
@@ -299,6 +302,7 @@ nav a.on{color:var(--ink)}nav a.on svg{color:var(--ink)}
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="cards.js"></script>
 <script>
 {
 /* =========================================================
@@ -306,21 +310,23 @@ nav a.on{color:var(--ink)}nav a.on svg{color:var(--ink)}
    ========================================================= */
 const SUBJECTS = ['해부학', '근육학', '신경해부학', '운동학'];
 
-// 학습 카드 — 실제 내용으로 바꿔 넣으세요. img에는 이미지 경로(예: 'img/femur.jpg')를 넣으면 됩니다.
-const CARDS = [1, 2, 3, 4, 5].map(n => ({
-  term: '용어 ' + n, pron: '[발음]', pos: '품사', mean: '뜻을 입력하세요',
-  ex: '예문을 입력하세요.', exKo: '예문 해석을 입력하세요.', tag: '파트 · 학습팩', img: '',
+// 학습 카드 — 내용은 cards.js 파일에 있습니다.
+const CARDS = (window.CARD_ROWS || []).map(([term, pron, pos, mean, ex, exKo, sec, page, img]) => ({
+  term, pron, pos, mean, ex, exKo, sec, img: img ? 'img/' + img + '.jpg' : '',
+  tag: sec + (page ? ' · ' + page + '쪽' : ''), pack: window.CARD_PACK,
 }));
+const GOAL = 20; // 한 번에 고를 카드 수
 
 // 홈 '오늘의 학습' 카드 (학습 모드별)
 const LESSONS = [
-  { title: '훑어보기', min: 10, done: 0, total: CARDS.length },
-  { title: '플래시카드', min: 15, done: 0, total: CARDS.length },
-  { title: '퀴즈', min: 10, done: 0, total: CARDS.length },
+  { title: '훑어보기', min: 10, deck: CARDS },
+  { title: '플래시카드', min: 15, deck: CARDS },
+  { title: '퀴즈', min: 10, deck: CARDS },
 ];
 
 // 라이브러리 학습팩
 const PACKS = [
+  { name: '관절 계통', desc: '관절의 분류부터 발의 관절까지', deck: CARDS, focus: true },
   { name: '뼈대 계통', desc: '설명을 입력하세요', count: 0, pct: 0, focus: true },
   { name: '근육 계통', desc: '설명을 입력하세요', count: 0, pct: 0, focus: true },
   { name: '신경 계통', desc: '설명을 입력하세요', count: 0, pct: 0, focus: true },
@@ -329,6 +335,13 @@ const PACKS = [
 
 
 const START = new Date(); // 학습 시작일 (Day 계산 기준)
+const mkLesson = l => Object.assign(l, { done: 0, pos: 0, total: Math.min(GOAL, (l.deck || []).length) });
+LESSONS.forEach(mkLesson);
+PACKS.forEach(p => { if (p.deck) { p.count = p.deck.length; p.lesson = mkLesson({ title: p.name, min: 10, deck: p.deck }); } });
+let learned = new Set();
+try { learned = new Set(JSON.parse(localStorage.getItem('learned') || '[]')); } catch (e) {}
+const keep = () => { try { localStorage.setItem('learned', JSON.stringify([...learned])); } catch (e) {} };
+const packPct = p => p.deck && p.deck.length ? Math.round(p.deck.filter(c => learned.has(c.term)).length / p.deck.length * 100) : 0;
 /* ========================================================= */
 
 const $ = id => document.getElementById(id);
@@ -352,11 +365,16 @@ const dayN = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate
 $('dayLabel').textContent = 'Day ' + dayN;
 
 /* 오늘의 학습 카드 */
+function strip(deck, from) {
+  const d = deck || [], at = k => d.length ? d[(from + k) % d.length] : null, c = at(0);
+  const bg = x => x && x.img ? ` style="background-image:url('${esc(x.img)}')"` : '';
+  return `<div class="strip"><div class="lead"${c && c.img ? ' style="justify-content:flex-end"' : ''}>${c && c.img ? `<img src="${esc(c.img)}" alt="">` : bone}<b>${esc(c ? c.term : '용어')}</b><small>${esc(c ? c.pos : '뜻')}</small></div>${[1,2,3,4,5,6,7].map(k => `<span${bg(at(k))}></span>`).join('')}</div>`;
+}
 function renderRail() { $('rail').innerHTML = LESSONS.map((l, i) => {
   const pct = l.total ? Math.round(l.done / l.total * 100) : 0;
   const empty = !l.total;
   return `<article class="lc">
-    <div class="strip"><div class="lead">${bone}<b>용어</b><small>뜻</small></div>${'<span></span>'.repeat(7)}</div>
+    ${strip(l.deck, l.pos)}
     <h3>${esc(l.title)}<button data-todo aria-label="설정"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h18M3 16h18M9 5v6M15 13v6"/></svg></button></h3>
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="meta"><span>${pct ? pct + '% 완료' : '시작 전'}</span><span>~${l.min}분</span></div>
@@ -372,8 +390,8 @@ function renderPacks() {
   const list = PACKS.filter(p => !q || p.name.includes(q) || p.desc.includes(q));
   $('packs').innerHTML = list.length ? list.map(p => `<button class="pk" data-pack="${PACKS.indexOf(p)}">
     <div class="body"><div><h4>${esc(p.name)} <small>+${p.count}개</small></h4><p>${esc(p.desc)}</p></div>
-      <div class="stack3"><i></i><i>용어</i><i></i></div></div>
-    <div class="row"><div class="bar"><i style="width:${p.pct}%"></i></div><b>${p.pct}%</b></div>
+      <div class="stack3">${[1, 0, 2].map((k, j) => { const c = p.deck && p.deck[k]; return c && c.img ? `<i style="background:#fff url('${esc(c.img)}') center/cover">${j === 1 ? '<b>' + esc(c.term) + '</b>' : ''}</i>` : `<i>${j === 1 ? '용어' : ''}</i>`; }).join('')}</div></div>
+    <div class="row"><div class="bar"><i style="width:${packPct(p)}%"></i></div><b>${packPct(p)}%</b></div>
     <div class="foot${p.focus ? '' : ' off'}">${p.focus ? '집중 학습' : '학습 중'}<span>${flame}</span></div>
   </button>`).join('') : '<p class="empty">검색 결과가 없어요</p>';
 }
@@ -384,6 +402,7 @@ $('packs').addEventListener('click', e => {
   if (!pk) return;
   const p = PACKS[+pk.dataset.pack];
   if (f) { p.focus = !p.focus; renderPacks(); toast(p.focus ? '집중 학습으로 설정했어요' : '일반 학습으로 바꿨어요'); }
+  else if (p.lesson && p.lesson.total) startStudy(p.lesson);
   else toast(`'${p.name}' 팩 콘텐츠 준비 중`);
 });
 document.querySelectorAll('[data-lt]').forEach(b => b.addEventListener('click', () => {
@@ -456,41 +475,41 @@ const saved = new Set();
 let ses = null, popOff = false;
 try { popOff = localStorage.getItem('gotOff') === '1'; } catch (e) {}
 function say(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; speechSynthesis.speak(u); } catch (e) {} }
-function startStudy(li) {
-  const l = LESSONS[li];
+const cur = () => ses.l.deck[ses.i % ses.l.deck.length];
+function startStudy(l) {
   if (l.done >= l.total) l.done = 0;
-  ses = { li, i: l.done, known: 0, pick: l.done };
+  ses = { l, i: l.pos, known: 0, pick: l.done };
   $('sGoal').textContent = l.total;
   drawCard(); $('study').classList.add('on'); document.body.style.overflow = 'hidden';
 }
 function drawCard() {
-  const c = CARDS[ses.i % CARDS.length];
+  const c = cur();
   $('sKnown').textContent = ses.known; $('sPick').textContent = ses.pick;
   $('fc').className = 'fc';
   $('fc').innerHTML = `<div class="pic">${pic(c, 1)}<button class="bm${saved.has(c.term) ? ' on' : ''}" id="bm" aria-label="보관함에 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
     <div class="fbody">
       <div class="trow"><div><h2 class="term">${esc(c.term)}</h2><div class="pron">${esc(c.pron)}</div></div><button class="snd" data-say="${esc(c.term)}" aria-label="용어 듣기">${wave}</button></div>
       <div class="mean"><small>${esc(c.pos)}</small>${esc(c.mean)}</div>
-      <div class="ex"><div class="trow"><p>${esc(c.ex)}</p><button class="snd" data-say="${esc(c.ex)}" aria-label="예문 듣기">${wave}</button></div><p class="ko">${esc(c.exKo)}</p></div>
-      <div class="ffoot"><span>${esc(c.tag)}</span><button data-todo>예문 + ›</button></div>
+      ${c.ex || c.exKo ? `<div class="ex"><div class="trow"><p>${esc(c.ex || c.exKo)}</p><button class="snd" data-say="${esc(c.ex || c.exKo)}" aria-label="읽어 주기">${wave}</button></div>${c.ex && c.exKo ? `<p class="ko">${esc(c.exKo)}</p>` : ''}</div>` : ''}
+      <div class="ffoot"><span>${esc(c.tag)}</span><span>${ses.i % ses.l.deck.length + 1} / ${ses.l.deck.length}</span></div>
     </div>`;
 }
 function closeStudy() {
   $('study').classList.remove('on'); $('got').classList.remove('on'); document.body.style.overflow = '';
-  if (ses) { LESSONS[ses.li].done = ses.pick; renderRail(); } ses = null;
+  if (ses) { ses.l.done = ses.pick; ses.l.pos = ses.i % ses.l.deck.length; renderRail(); renderPacks(); } ses = null;
 }
 function next(dir) {
   $('fc').classList.add(dir);
   setTimeout(() => {
     ses.i++;
-    if (ses.pick >= LESSONS[ses.li].total || ses.i >= CARDS.length * 3) { LESSONS[ses.li].done = LESSONS[ses.li].total; closeStudy(); toast('오늘 학습을 마쳤어요'); return; }
+    if (ses.pick >= ses.l.total || ses.i - ses.l.pos >= ses.l.deck.length) { ses.l.done = ses.pick >= ses.l.total ? ses.l.total : ses.pick; closeStudy(); toast('이번 학습을 마쳤어요'); return; }
     drawCard();
   }, 200);
 }
 $('sKnow').addEventListener('click', () => { if (!ses) return; ses.known++; next('out-l'); });
 $('sLearn').addEventListener('click', () => {
   if (!ses) return; ses.pick++;
-  const c = CARDS[ses.i % CARDS.length];
+  const c = cur(); learned.add(c.term); keep();
   if (!popOff) { $('gotCard').innerHTML = `<div class="pic">${pic(c)}</div><div class="t"><b>${esc(c.term)}</b><span>${esc(c.pron)}</span><br><span>${esc(c.pos)} · ${esc(c.mean)}</span></div><em>+1</em>`; $('got').classList.add('on'); }
   else next('out-r');
 });
@@ -499,7 +518,7 @@ $('gotNever').addEventListener('click', () => { popOff = true; try { localStorag
 $('sBack').addEventListener('click', closeStudy);
 $('fc').addEventListener('click', e => {
   const s = e.target.closest('[data-say]'); if (s) say(s.dataset.say);
-  if (e.target.closest('#bm')) { const t = CARDS[ses.i % CARDS.length].term; saved.has(t) ? saved.delete(t) : saved.add(t); $('bm').classList.toggle('on'); toast(saved.has(t) ? '보관함에 저장했어요' : '보관함에서 뺐어요'); }
+  if (e.target.closest('#bm')) { const t = cur().term; saved.has(t) ? saved.delete(t) : saved.add(t); $('bm').classList.toggle('on'); toast(saved.has(t) ? '보관함에 저장했어요' : '보관함에서 뺐어요'); }
 });
 addEventListener('keydown', e => {
   if (!ses || $('got').classList.contains('on')) return;
@@ -512,7 +531,7 @@ addEventListener('keydown', e => {
 document.addEventListener('click', e => {
   if (e.target.closest('[data-todo]')) toast('준비 중인 기능이에요');
   const g = e.target.closest('[data-lesson]');
-  if (g) { const l = LESSONS[+g.dataset.lesson]; l.total ? startStudy(+g.dataset.lesson) : toast('콘텐츠를 먼저 추가해 주세요'); }
+  if (g) { const l = LESSONS[+g.dataset.lesson]; l.total ? startStudy(l) : toast('콘텐츠를 먼저 추가해 주세요'); }
 });
 
 /* 탭 라우팅 */
