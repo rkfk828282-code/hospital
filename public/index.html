@@ -184,6 +184,8 @@ nav a.on{color:var(--ink)}nav a.on svg{color:var(--ink)}
 .mean small{flex:none;white-space:nowrap;margin-top:1px;background:var(--bg2);color:var(--sub);font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px}
 .snd{width:44px;height:44px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;flex:none}
 .snd svg{width:24px;height:24px}
+.oi{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:-6px 0 18px;padding:14px 16px;background:var(--bg2);border-radius:var(--r2);font-size:14px;line-height:1.45}
+.oi dt{font-weight:700;color:var(--sub);white-space:nowrap}.oi dd{margin:0}
 .ex{border-top:1px solid var(--line);padding-top:16px}
 .ex p{margin:0;font-size:15px}.ex .ko{font-size:13px;color:var(--sub);margin-top:10px}
 .ffoot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:24px 0 18px;color:var(--sub);font-size:14px}
@@ -311,6 +313,7 @@ nav a.on{color:var(--ink)}nav a.on svg{color:var(--ink)}
 <div class="toast" id="toast"></div>
 
 <script src="cards.js"></script>
+<script src="muscles.js"></script>
 <script>
 {
 /* =========================================================
@@ -322,6 +325,11 @@ const SUBJECTS = ['해부학', '근육학', '신경해부학', '운동학'];
 const CARDS = (window.CARD_ROWS || []).map(([term, pron, pos, mean, ex, exKo, sec, page, img]) => ({
   term, pron, pos, mean, ex, exKo, sec, img: img ? 'img/' + img + '.jpg' : '',
   tag: sec + (page ? ' · ' + page + '쪽' : ''), pack: window.CARD_PACK,
+}));
+// 근육 카드 — 내용은 muscles.js 파일에 있습니다. (기시·정지·신경은 카드 아래쪽 표로 보여 줍니다)
+const MUSCLES = (window.MUSCLE_ROWS || []).map(([term, pron, pos, mean, o, i, n, note, img]) => ({
+  term, pron, pos, mean, ex: '', exKo: note, sec: pos, img: img ? 'img/m/' + img + '.svg' : '',
+  oi: [['기시', o], ['정지', i], ['신경', n]], tag: '근육 계통 · ' + pos, pack: window.MUSCLE_PACK,
 }));
 const GOAL = 20; // 한 번에 고를 카드 수
 
@@ -336,7 +344,7 @@ const LESSONS = [
 const PACKS = [
   { name: '관절 계통', desc: '관절의 분류부터 발의 관절까지', deck: CARDS, focus: true },
   { name: '뼈대 계통', desc: '설명을 입력하세요', count: 0, pct: 0, focus: true },
-  { name: '근육 계통', desc: '설명을 입력하세요', count: 0, pct: 0, focus: true },
+  { name: '근육 계통', desc: '주요 골격근 55개 · 기시·정지·신경', deck: MUSCLES, focus: true },
   { name: '신경 계통', desc: '설명을 입력하세요', count: 0, pct: 0, focus: true },
   { name: '임상', desc: '설명을 입력하세요', count: 0, pct: 0, focus: false },
 ];
@@ -498,6 +506,7 @@ function drawCard() {
     <div class="fbody">
       <div class="trow"><div><h2 class="term">${esc(c.term)}</h2><div class="pron">${esc(c.pron)}</div></div><button class="snd" data-say="${esc(c.term)}" aria-label="용어 듣기">${wave}</button></div>
       <div class="mean"><small>${esc(c.pos)}</small>${esc(c.mean)}</div>
+      ${c.oi ? `<dl class="oi">${c.oi.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
       ${c.ex || c.exKo ? `<div class="ex"><div class="trow"><p>${esc(c.ex || c.exKo)}</p><button class="snd" data-say="${esc(c.ex || c.exKo)}" aria-label="읽어 주기">${wave}</button></div>${c.ex && c.exKo ? `<p class="ko">${esc(c.exKo)}</p>` : ''}</div>` : ''}
       <div class="ffoot"><span>${esc(c.tag)}</span><span>${ses.i % ses.l.deck.length + 1} / ${ses.l.deck.length}</span></div>
     </div>`;
