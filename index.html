@@ -15,6 +15,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
+html{scrollbar-gutter:stable;overflow-y:scroll}
 body{margin:0;background:var(--bg2);color:var(--ink);font:16px/1.5 Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
@@ -22,8 +23,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .view{display:none}.view.on{display:block}
 
 /* ---------- 홈 ---------- */
-.top{display:flex;align-items:center;justify-content:space-between;padding:20px 16px 8px}
-.subj{display:flex;align-items:center;gap:6px;font-size:28px;font-weight:800;letter-spacing:-.02em;min-height:44px}
+/* 모든 화면 공통 헤더: 높이·여백·글자 크기 고정 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:76px;padding:12px 16px 0;margin:0}
+.ttl{display:flex;align-items:center;height:44px;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0}
+.subj{display:flex;align-items:center;gap:6px;min-height:44px}
 .subj svg{width:20px;height:20px}
 .seg{display:flex;align-items:center;font-size:20px;font-weight:700}
 .seg button{color:var(--sub);padding:8px 10px;min-height:44px}.seg button.on{color:var(--ink)}
@@ -56,11 +59,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .go:disabled{opacity:.35;cursor:default}
 
 /* ---------- 라이브러리 ---------- */
-.tabs{display:flex;gap:22px;padding:24px 16px 14px;font-size:28px;font-weight:800}
+.tabs{display:flex;gap:22px}
 .tabs button{color:var(--track);position:relative;min-height:44px}
 .tabs button.on{color:var(--ink)}
 .tabs .dot::after{content:"";position:absolute;top:2px;right:-10px;width:7px;height:7px;border-radius:50%;background:var(--red)}
-.search{margin:6px 16px 0;display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:14px;padding:0 14px;height:52px}
+.search{margin:8px 16px 0;display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:14px;padding:0 14px;height:52px}
 .search svg{width:22px;height:22px;color:var(--sub);flex:none}
 .search input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:0;height:100%}
 .search input::placeholder{color:var(--sub)}
@@ -88,8 +91,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .pk .foot.off svg{opacity:.35}
 
 /* ---------- 분석 / 멤버십 ---------- */
-.h1{font-size:28px;font-weight:800;padding:24px 16px 6px;margin:0}
-.lead2{color:var(--sub);padding:0 16px;margin:0 0 20px}
+.lead2{color:var(--sub);padding:0 16px;margin:6px 0 20px}
 .box{margin:0 16px 14px;border:1px solid var(--line);border-radius:22px;padding:20px;background:var(--card)}
 .box h5{margin:0 0 14px;font-size:17px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
@@ -151,7 +153,7 @@ nav a.on{color:var(--ink)}nav a.on svg{color:var(--ink)}
   <!-- 홈 -->
   <section class="view" id="v-home">
     <div class="top">
-      <button class="subj" id="subjBtn" aria-haspopup="dialog"><span id="subjName">해부학</span>
+      <button class="subj ttl" id="subjBtn" aria-haspopup="dialog"><span id="subjName">해부학</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="seg" role="tablist">
         <button class="on" data-mode="learn">학습</button><i></i><button data-mode="test">실전</button>
@@ -166,7 +168,7 @@ nav a.on{color:var(--ink)}nav a.on svg{color:var(--ink)}
 
   <!-- 라이브러리 -->
   <section class="view" id="v-library">
-    <div class="tabs"><button class="on" data-lt="packs">학습팩</button><button class="dot" data-lt="saved">보관함</button></div>
+    <div class="top"><div class="tabs ttl"><button class="on" data-lt="packs">학습팩</button><button class="dot" data-lt="saved">보관함</button></div></div>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input id="q" type="search" placeholder="용어 검색" autocomplete="off"></label>
     <button class="help" id="helpBtn">학습 모드 설정이란? <em>?</em></button>
@@ -175,7 +177,7 @@ nav a.on{color:var(--ink)}nav a.on svg{color:var(--ink)}
 
   <!-- 분석 -->
   <section class="view" id="v-stats">
-    <h1 class="h1">분석</h1>
+    <div class="top"><h1 class="ttl">분석</h1></div>
     <p class="lead2">학습 기록이 쌓이면 여기에 표시돼요.</p>
     <div class="box"><div class="kpis"><div><b>0</b><span>연속 학습일</span></div><div><b>0</b><span>외운 용어</span></div><div><b>0%</b><span>정답률</span></div></div></div>
     <div class="box"><h5>이번 주 학습량</h5><div class="chart" id="chart"></div><p class="empty">아직 학습 기록이 없어요</p></div>
@@ -184,7 +186,7 @@ nav a.on{color:var(--ink)}nav a.on svg{color:var(--ink)}
 
   <!-- 멤버십 -->
   <section class="view" id="v-membership">
-    <h1 class="h1">멤버십</h1>
+    <div class="top"><h1 class="ttl">멤버십</h1></div>
     <p class="lead2">플랜 정보는 준비 중이에요.</p>
     <div class="box plan"><b>프리미엄</b><p>가격 · 혜택 미정</p><button data-todo>시작하기</button></div>
     <div class="box"><h5>포함 기능</h5><ul class="feat"><li>기능 1</li><li>기능 2</li><li>기능 3</li></ul></div>
