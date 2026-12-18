@@ -144,6 +144,58 @@ nav a.on{color:var(--ink)}nav a.on svg{color:var(--ink)}
 
 .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--btn);color:var(--btnInk);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:20;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 학습 화면 ---------- */
+.study{position:fixed;inset:0;z-index:15;background:var(--bg2);display:none;flex-direction:column;max-width:480px;margin:0 auto}
+.study.on{display:flex}
+.sbar{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;height:64px;padding:0 4px;border-bottom:1px solid var(--line);flex:none}
+.sbar>button{width:48px;height:48px;display:grid;place-items:center}
+.sbar svg{width:26px;height:26px}
+.pills{display:flex;justify-content:center;gap:8px}
+.pill{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px 0 6px;border-radius:20px;background:var(--card);font-size:17px;font-weight:600}
+.pill i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.pill.tr i{background:var(--track);color:var(--sub)}
+.pill.ok i{background:#22b14c;color:#fff}.pill.ok b{color:#22b14c}
+.pill i svg{width:16px;height:16px}
+.sbody{flex:1;overflow-y:auto;padding:20px 16px 12px;display:flex}
+.fc{flex:1;display:flex;flex-direction:column;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.04);transition:transform .25s,opacity .25s}
+.fc.out-l{transform:translateX(-40px);opacity:0}.fc.out-r{transform:translateX(40px);opacity:0}
+.pic{position:relative;aspect-ratio:1/.92;background:linear-gradient(170deg,var(--bg2),var(--card));display:grid;place-items:center;color:var(--track);flex:none}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic>svg{width:34%;height:auto}
+.pic .ph{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:13px;color:var(--sub)}
+.pic .bm{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.08);color:var(--ink)}
+.pic .bm svg{width:20px;height:20px}.pic .bm.on svg{fill:currentColor}
+.fbody{padding:22px 24px 0;flex:1;display:flex;flex-direction:column}
+.trow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.term{font-size:clamp(32px,9vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0}
+.pron{color:var(--sub);font-size:15px;margin-top:4px}
+.mean{display:flex;align-items:center;gap:8px;font-size:20px;margin:6px 0 18px}
+.mean small{background:var(--bg2);color:var(--sub);font-size:14px;font-weight:700;padding:2px 7px;border-radius:6px}
+.snd{width:48px;height:48px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;flex:none}
+.snd svg{width:24px;height:24px}
+.ex{border-top:1px solid var(--line);padding-top:16px}
+.ex p{margin:0;font-size:18px}.ex .ko{font-size:15px;margin-top:14px}
+.ffoot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:24px 0 18px;color:var(--sub);font-size:14px}
+.ffoot button{background:var(--bg2);color:var(--ink);font-weight:700;font-size:15px;height:44px;padding:0 14px;border-radius:12px}
+.sact{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 16px calc(16px + env(safe-area-inset-bottom));flex:none}
+.sact button{height:60px;border-radius:16px;font-size:18px;font-weight:700}
+.sact .k{background:var(--card)}.sact .l{background:var(--btn);color:var(--btnInk)}
+
+/* 도감 등록 팝업 */
+.got{position:fixed;inset:0;z-index:18;background:rgba(30,30,32,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;flex-direction:column;align-items:center;padding:0 16px calc(16px + env(safe-area-inset-bottom));color:#fff;text-align:center}
+.got.on{display:flex}
+.got h2{margin:auto 0 28px;font-size:28px;line-height:1.3;font-weight:800}
+.mini-c{position:relative;width:min(70vw,300px);background:#fff;color:#111;border-radius:22px;box-shadow:0 0 0 3px #3ad25a,0 0 28px rgba(58,210,90,.55);text-align:left;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.mini-c .pic{border-radius:22px 22px 0 0;background:linear-gradient(170deg,#f3f4f6,#fff);color:#dfe2e6}
+.mini-c .pic .ph{color:#9aa0a8}
+.mini-c div.t{padding:14px 18px 18px}.mini-c b{font-size:24px;display:block}
+.mini-c span{color:#9aa0a8;font-size:14px}
+.mini-c em{position:absolute;top:-14px;right:-16px;background:var(--red);color:#fff;font-style:normal;font-weight:800;font-size:20px;padding:4px 12px;border-radius:20px}
+.got p{margin:32px 0 auto;font-size:16px;opacity:.9}
+.got .ok{width:100%;max-width:448px;height:58px;border-radius:16px;background:#fff;color:#111;font-size:18px;font-weight:700}
+.got .nev{color:#aaa;font-size:15px;margin-top:10px;min-height:44px}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -222,6 +274,29 @@ nav a.on{color:var(--ink)}nav a.on svg{color:var(--ink)}
   <div class="in"><div class="list" id="subjList"></div></div>
 </div>
 
+
+<!-- 학습 화면 -->
+<section class="study" id="study" role="dialog" aria-label="학습">
+  <div class="sbar">
+    <button id="sBack" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="pills">
+      <span class="pill tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></i><span id="sKnown">0</span></span>
+      <span class="pill ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b id="sPick">0</b> / <span id="sGoal">0</span></span></span>
+    </div>
+    <button data-todo aria-label="더보기"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+  </div>
+  <div class="sbody"><article class="fc" id="fc"></article></div>
+  <div class="sact"><button class="k" id="sKnow">알고 있어요</button><button class="l" id="sLearn">학습할게요</button></div>
+</section>
+
+<!-- 도감 등록 팝업 -->
+<div class="got" id="got" role="dialog" aria-label="카드 등록">
+  <h2>카드가<br>도감에 등록됐어요</h2>
+  <div class="mini-c" id="gotCard"></div>
+  <p>학습을 이어나가면<br>더 많은 카드를 획득할 수 있어요.</p>
+  <button class="ok" id="gotOk">확인</button>
+  <button class="nev" id="gotNever">다시 보지 않기</button>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -231,11 +306,17 @@ nav a.on{color:var(--ink)}nav a.on svg{color:var(--ink)}
    ========================================================= */
 const SUBJECTS = ['해부학', '근육학', '신경해부학', '운동학'];
 
+// 학습 카드 — 실제 내용으로 바꿔 넣으세요. img에는 이미지 경로(예: 'img/femur.jpg')를 넣으면 됩니다.
+const CARDS = [1, 2, 3, 4, 5].map(n => ({
+  term: '용어 ' + n, pron: '[발음]', pos: '품사', mean: '뜻을 입력하세요',
+  ex: '예문을 입력하세요.', exKo: '예문 해석을 입력하세요.', tag: '파트 · 학습팩', img: '',
+}));
+
 // 홈 '오늘의 학습' 카드 (학습 모드별)
 const LESSONS = [
-  { title: '훑어보기', min: 10, done: 0, total: 0 },
-  { title: '플래시카드', min: 15, done: 0, total: 0 },
-  { title: '퀴즈', min: 10, done: 0, total: 0 },
+  { title: '훑어보기', min: 10, done: 0, total: CARDS.length },
+  { title: '플래시카드', min: 15, done: 0, total: CARDS.length },
+  { title: '퀴즈', min: 10, done: 0, total: CARDS.length },
 ];
 
 // 라이브러리 학습팩
@@ -245,6 +326,7 @@ const PACKS = [
   { name: '신경 계통', desc: '설명을 입력하세요', count: 0, pct: 0, focus: true },
   { name: '임상', desc: '설명을 입력하세요', count: 0, pct: 0, focus: false },
 ];
+
 
 const START = new Date(); // 학습 시작일 (Day 계산 기준)
 /* ========================================================= */
@@ -270,7 +352,7 @@ const dayN = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate
 $('dayLabel').textContent = 'Day ' + dayN;
 
 /* 오늘의 학습 카드 */
-$('rail').innerHTML = LESSONS.map((l, i) => {
+function renderRail() { $('rail').innerHTML = LESSONS.map((l, i) => {
   const pct = l.total ? Math.round(l.done / l.total * 100) : 0;
   const empty = !l.total;
   return `<article class="lc">
@@ -279,9 +361,10 @@ $('rail').innerHTML = LESSONS.map((l, i) => {
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="meta"><span>${pct ? pct + '% 완료' : '시작 전'}</span><span>~${l.min}분</span></div>
     <p class="msg">${empty ? '학습할 내용이 아직 없어요.' : `모르는 용어 ${l.total - l.done}개를 골라주세요.`}</p>
-    <button class="go" data-lesson="${i}">바로 시작</button>
+    <button class="go" data-lesson="${i}">${pct >= 100 ? '다시 하기' : pct ? '이어 하기' : '바로 시작'}</button>
   </article>`;
-}).join('');
+}).join(''); }
+renderRail();
 
 /* 학습팩 */
 function renderPacks() {
@@ -366,11 +449,70 @@ document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click'
   document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b));
 }));
 
+/* 학습 화면 */
+const wave = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="2" height="6" rx="1"/><rect x="7" y="6" width="2" height="12" rx="1"/><rect x="11" y="3" width="2" height="18" rx="1"/><rect x="15" y="6" width="2" height="12" rx="1"/><rect x="19" y="9" width="2" height="6" rx="1"/></svg>';
+const pic = (c, ph) => c.img ? `<img src="${esc(c.img)}" alt="${esc(c.term)}">` : `${bone}${ph ? '<span class="ph">이미지 자리</span>' : ''}`;
+const saved = new Set();
+let ses = null, popOff = false;
+try { popOff = localStorage.getItem('gotOff') === '1'; } catch (e) {}
+function say(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; speechSynthesis.speak(u); } catch (e) {} }
+function startStudy(li) {
+  const l = LESSONS[li];
+  if (l.done >= l.total) l.done = 0;
+  ses = { li, i: l.done, known: 0, pick: l.done };
+  $('sGoal').textContent = l.total;
+  drawCard(); $('study').classList.add('on'); document.body.style.overflow = 'hidden';
+}
+function drawCard() {
+  const c = CARDS[ses.i % CARDS.length];
+  $('sKnown').textContent = ses.known; $('sPick').textContent = ses.pick;
+  $('fc').className = 'fc';
+  $('fc').innerHTML = `<div class="pic">${pic(c, 1)}<button class="bm${saved.has(c.term) ? ' on' : ''}" id="bm" aria-label="보관함에 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
+    <div class="fbody">
+      <div class="trow"><div><h2 class="term">${esc(c.term)}</h2><div class="pron">${esc(c.pron)}</div></div><button class="snd" data-say="${esc(c.term)}" aria-label="용어 듣기">${wave}</button></div>
+      <div class="mean"><small>${esc(c.pos)}</small>${esc(c.mean)}</div>
+      <div class="ex"><div class="trow"><p>${esc(c.ex)}</p><button class="snd" data-say="${esc(c.ex)}" aria-label="예문 듣기">${wave}</button></div><p class="ko">${esc(c.exKo)}</p></div>
+      <div class="ffoot"><span>${esc(c.tag)}</span><button data-todo>예문 + ›</button></div>
+    </div>`;
+}
+function closeStudy() {
+  $('study').classList.remove('on'); $('got').classList.remove('on'); document.body.style.overflow = '';
+  if (ses) { LESSONS[ses.li].done = ses.pick; renderRail(); } ses = null;
+}
+function next(dir) {
+  $('fc').classList.add(dir);
+  setTimeout(() => {
+    ses.i++;
+    if (ses.pick >= LESSONS[ses.li].total || ses.i >= CARDS.length * 3) { LESSONS[ses.li].done = LESSONS[ses.li].total; closeStudy(); toast('오늘 학습을 마쳤어요'); return; }
+    drawCard();
+  }, 200);
+}
+$('sKnow').addEventListener('click', () => { if (!ses) return; ses.known++; next('out-l'); });
+$('sLearn').addEventListener('click', () => {
+  if (!ses) return; ses.pick++;
+  const c = CARDS[ses.i % CARDS.length];
+  if (!popOff) { $('gotCard').innerHTML = `<div class="pic">${pic(c)}</div><div class="t"><b>${esc(c.term)}</b><span>${esc(c.pron)}</span><br><span>${esc(c.pos)} · ${esc(c.mean)}</span></div><em>+1</em>`; $('got').classList.add('on'); }
+  else next('out-r');
+});
+$('gotOk').addEventListener('click', () => { $('got').classList.remove('on'); next('out-r'); });
+$('gotNever').addEventListener('click', () => { popOff = true; try { localStorage.setItem('gotOff', '1'); } catch (e) {} $('got').classList.remove('on'); next('out-r'); });
+$('sBack').addEventListener('click', closeStudy);
+$('fc').addEventListener('click', e => {
+  const s = e.target.closest('[data-say]'); if (s) say(s.dataset.say);
+  if (e.target.closest('#bm')) { const t = CARDS[ses.i % CARDS.length].term; saved.has(t) ? saved.delete(t) : saved.add(t); $('bm').classList.toggle('on'); toast(saved.has(t) ? '보관함에 저장했어요' : '보관함에서 뺐어요'); }
+});
+addEventListener('keydown', e => {
+  if (!ses || $('got').classList.contains('on')) return;
+  if (e.key === 'ArrowLeft') $('sKnow').click();
+  if (e.key === 'ArrowRight') $('sLearn').click();
+  if (e.key === 'Escape') closeStudy();
+});
+
 /* 공통 클릭 */
 document.addEventListener('click', e => {
   if (e.target.closest('[data-todo]')) toast('준비 중인 기능이에요');
   const g = e.target.closest('[data-lesson]');
-  if (g) { const l = LESSONS[+g.dataset.lesson]; toast(l.total ? `${l.title} 시작!` : '콘텐츠를 먼저 추가해 주세요'); }
+  if (g) { const l = LESSONS[+g.dataset.lesson]; l.total ? startStudy(+g.dataset.lesson) : toast('콘텐츠를 먼저 추가해 주세요'); }
 });
 
 /* 탭 라우팅 */
