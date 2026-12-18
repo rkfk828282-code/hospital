@@ -72,10 +72,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .packs{display:grid;gap:14px;padding:0 16px}
 .pk{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);text-align:left;width:100%}
 .pk .body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:24px 24px 6px}
-.pk h4{margin:0;display:flex;align-items:center;gap:10px;font-size:32px;font-weight:800;letter-spacing:-.02em}
-.pk h4 small{font-size:15px;font-weight:700;background:var(--btn);color:var(--btnInk);border-radius:20px;padding:3px 11px}
+.pk h4{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:clamp(24px,7vw,30px);white-space:nowrap;font-weight:800;letter-spacing:-.02em}
+.pk h4 small{white-space:nowrap;font-size:15px;font-weight:700;background:var(--btn);color:var(--btnInk);border-radius:20px;padding:3px 11px}
 .pk p{margin:6px 0 0;color:var(--sub);font-size:15px}
 .stack3{position:relative;width:132px;height:112px;margin:-10px -6px 0 0}
+@media(max-width:400px){.stack3{transform:scale(.82);transform-origin:top right;width:108px;height:92px}}
 .stack3 i{position:absolute;width:62px;height:96px;border-radius:10px;background:linear-gradient(160deg,var(--bg2),var(--track));border:2px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .stack3 i:nth-child(1){left:0;top:16px;transform:rotate(-12deg)}
 .stack3 i:nth-child(3){right:0;top:4px;transform:rotate(12deg)}
@@ -239,9 +240,9 @@ const LESSONS = [
 
 // 라이브러리 학습팩
 const PACKS = [
-  { name: '기초', desc: '설명을 입력하세요', count: 0, pct: 0, focus: true },
-  { name: '중급', desc: '설명을 입력하세요', count: 0, pct: 0, focus: true },
-  { name: '심화', desc: '설명을 입력하세요', count: 0, pct: 0, focus: true },
+  { name: '뼈대 계통', desc: '설명을 입력하세요', count: 0, pct: 0, focus: true },
+  { name: '근육 계통', desc: '설명을 입력하세요', count: 0, pct: 0, focus: true },
+  { name: '신경 계통', desc: '설명을 입력하세요', count: 0, pct: 0, focus: true },
   { name: '임상', desc: '설명을 입력하세요', count: 0, pct: 0, focus: false },
 ];
 
